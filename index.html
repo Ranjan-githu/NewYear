@@ -1,6 +1,10 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 
-\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Something Special ❤️\</title>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Something Special ❤️</title>
 
 
 <style>
@@ -12,19 +16,23 @@
 
     body {
         min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
         justify-content: center;
         align-items: center;
+        padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
         font-family: Arial, sans-serif;
         background: linear-gradient(135deg, #141e30, #243b55);
         color: white;
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: auto;
     }
 
     .container {
-        width: 90%;
+        width: 100%;
         max-width: 550px;
         text-align: center;
+        margin: auto;
     }
 
     .box {
@@ -39,16 +47,21 @@
     h1 {
         color: #ffd700;
         margin-bottom: 20px;
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
     }
 
     p {
         font-size: 17px;
         line-height: 1.7;
         margin-bottom: 25px;
+        overflow-wrap: anywhere;
     }
 
     input {
         width: 100%;
+        min-height: 48px;
         padding: 14px;
         border-radius: 10px;
         border: none;
@@ -58,6 +71,7 @@
     }
 
     button {
+        min-height: 48px;
         padding: 14px 25px;
         border: none;
         border-radius: 10px;
@@ -97,6 +111,7 @@
     #finalName {
         color: #ffb6c1;
         margin-bottom: 20px;
+        overflow-wrap: anywhere;
     }
 
     @keyframes appear {
@@ -139,22 +154,66 @@
     }
 
     @media(max-width: 480px) {
-        .celebration {
-            font-size: 25px;
+        body {
+            align-items: flex-start;
+        }
+
+        .container {
+            margin: 0 auto;
         }
 
         .box {
-            padding: 30px 18px;
+            padding: 28px 20px;
+        }
+
+        h1 {
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+        }
+
+        .celebration {
+            font-size: 24px;
+        }
+
+        .gift {
+            font-size: 72px;
+            margin: 20px 0;
+        }
+
+        .love {
+            font-size: 1.25rem;
+        }
+    }
+
+    @media(max-width: 340px) {
+        body {
+            padding: 12px;
+        }
+
+        .box {
+            padding: 24px 16px;
+            border-radius: 16px;
+        }
+
+        .celebration {
+            font-size: 21px;
         }
     }
 </style>
-```
 
-\</head>
+</head>
 
-\<body>
+<body>
 
-```
 <div class="container">
 
     <!-- First Screen -->
@@ -270,4 +329,5 @@ Thank you for being our constant source of inspiration. 🙏❤️
 </script>
 
 
-\</body> \</html>
+</body>
+</html>
