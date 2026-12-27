@@ -1,0 +1,273 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Something Special ❤️\</title>
+
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 550px;
+        text-align: center;
+    }
+
+    .box {
+        padding: 40px 25px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.1);
+        box-shadow: 0 0 30px rgba(255,255,255,0.15);
+        backdrop-filter: blur(12px);
+        animation: appear 0.8s ease;
+    }
+
+    h1 {
+        color: #ffd700;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 17px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 14px 25px;
+        border: none;
+        border-radius: 10px;
+        background: #ffd700;
+        color: #222;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: orange;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .gift {
+        font-size: 90px;
+        margin: 25px 0;
+        animation: bounce 1s infinite alternate;
+    }
+
+    .celebration {
+        font-size: 32px;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    .love {
+        color: #ffd700;
+        margin-top: 20px;
+    }
+
+    #finalName {
+        color: #ffb6c1;
+        margin-bottom: 20px;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: scale(0.7);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes bounce {
+        from { transform: translateY(0); }
+        to { transform: translateY(-15px); }
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 5px gold; }
+        to { text-shadow: 0 0 25px gold; }
+    }
+
+    .particle {
+        position: fixed;
+        pointer-events: none;
+        font-size: 25px;
+        animation: fly 2s ease-out forwards;
+    }
+
+    @keyframes fly {
+        from {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: translateY(-250px) scale(0.2);
+        }
+    }
+
+    @media(max-width: 480px) {
+        .celebration {
+            font-size: 25px;
+        }
+
+        .box {
+            padding: 30px 18px;
+        }
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<div class="container">
+
+    <!-- First Screen -->
+    <div class="box" id="firstScreen">
+
+        <h1>Hello! 👋</h1>
+
+        <p>Please enter your good name.</p>
+
+        <input type="text" id="username"
+               placeholder="Enter your name">
+
+        <button onclick="submitName()">Continue →</button>
+
+    </div>
+
+    <!-- Second Screen -->
+    <div class="box hidden" id="secondScreen">
+
+        <h1 id="welcomeText"></h1>
+
+        <p>Well, you made it this far! Let's continue... 😉</p>
+
+        <div class="gift"></div>
+
+        <button onclick="openSurprise()">
+            click this
+        </button>
+
+    </div>
+
+    <!-- Final Screen -->
+    <div class="box hidden" id="finalScreen">
+
+        <h1 class="celebration">
+            🎉 Happy New Year 2027 🎉
+        </h1>
+
+        <h2 id="finalName"></h2>
+
+        <p>
+            Dear Teachers,
+
+May God bless you all with good health, happiness, peace, and endless success. May your wisdom continue to guide us, and may I always have your blessings and guidance to learn, grow, and achieve my dreams.
+
+Thank you for being our constant source of inspiration. 🙏❤️
+        </p>
+
+        <h2 class="love">
+            ✨ Have a Wonderful Year! ❤️
+        </h2>
+
+    </div>
+
+</div>
+
+<script>
+
+    function submitName() {
+
+        const name = document.getElementById("username").value.trim();
+
+        if (name === "") {
+            alert("Please enter your name!");
+            return;
+        }
+
+        document.getElementById("firstScreen").classList.add("hidden");
+
+        document.getElementById("secondScreen").classList.remove("hidden");
+
+        document.getElementById("welcomeText").innerText =
+            `Hey ${name}! 👋`;
+
+        document.getElementById("finalName").innerText =
+            `Respected sir/mam  ${name} ❤️`;
+    }
+
+    function openSurprise() {
+
+        document.getElementById("secondScreen").classList.add("hidden");
+
+        document.getElementById("finalScreen").classList.remove("hidden");
+
+        startFireworks();
+    }
+
+    function startFireworks() {
+
+        const emojis = ["🎆", "✨", "🎉", "⭐", "💛", "🎊"];
+
+        setInterval(() => {
+
+            const particle = document.createElement("div");
+
+            particle.className = "particle";
+
+            particle.innerText =
+                emojis[Math.floor(Math.random() * emojis.length)];
+
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.top = (50 + Math.random() * 40) + "vh";
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 2000);
+
+        }, 200);
+    }
+
+</script>
+
+
+\</body> \</html>
